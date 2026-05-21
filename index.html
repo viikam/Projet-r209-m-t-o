@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projet_R209 - La Météo</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+
+    <header class="bg-primary text-white text-center py-4 mb-5 shadow-sm">
+        <h1 class="mb-0">La Météo</h1>
+    </header>
+
+    <main class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                
+                <!-- Formulaire -->
+                <section aria-labelledby="form-heading" class="card shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <h2 id="form-heading" class="card-title h4 text-center mb-4 text-primary">Rechercher la météo</h2>
+                        
+                        <form id="weather-form">
+                            <fieldset class="border p-3 rounded mb-4">
+                                <legend class="float-none w-auto px-2 h6 text-secondary">Choix de la localisation</legend>
+                                
+                                <div class="mb-3">
+                                    <label for="postal-code" class="form-label fw-bold">Code postal :</label>
+                                    <input type="text" id="postal-code" name="postal-code" class="form-control" placeholder="Ex: 14000" pattern="[0-9]{5}" required aria-required="true">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="commune-select" class="form-label fw-bold">Commune :</label>
+                                    <select id="commune-select" name="commune" class="form-select" disabled required aria-required="true">
+                                        <option value="">-- Saisissez d'abord un code postal --</option>
+                                    </select>
+                                </div>
+                            </fieldset>
+
+                            <button type="submit" id="submit-btn" class="btn btn-primary w-100 py-2 fw-bold">
+                                Afficher la météo
+                            </button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Zone de résultats météo dynamique -->
+                <section id="results-container" aria-live="polite" class="mt-4">
+                    
+                    <!-- Carte de résultat (Masquée par défaut avec d-none) -->
+                    <div id="weather-result-card" class="card shadow-sm border-0 d-none text-center">
+                        <div class="card-body p-4">
+                            <h3 id="result-city" class="h4 text-primary mb-3">Nom de la ville</h3>
+                            
+                            <!-- C'est cette image que le JS va modifier -->
+                            <img id="weather-icon" src="" alt="Icône de la météo" class="img-fluid mb-3" style="max-height: 120px;">
+                            
+                            <div class="display-3 fw-bold text-dark mb-2" id="result-temp">--°C</div>
+                            <p id="result-desc" class="text-muted text-capitalize fs-5 mb-0">Description météo</p>
+                        </div>
+                    </div>
+
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="/script.js"></script>
+</body>
+</html>
