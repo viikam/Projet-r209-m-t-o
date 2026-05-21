@@ -1,6 +1,6 @@
 const API_GEO_URL = 'https://geo.api.gouv.fr/communes'; 
 const API_METEO_URL = 'https://api.meteo-concept.com/api/forecast/daily/0'; 
-const METEO_CONCEPT_TOKEN = '8634f289430920457ecb4dadbe821b9db0d9fd19c75e4b5e82e95611a2a6dfdc'; 
+const METEO_CONCEPT_TOKEN = 'put your api key'; 
 
 const postalCodeInput = document.getElementById('postal-code');
 const communeSelect = document.getElementById('commune-select');
